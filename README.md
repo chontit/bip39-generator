@@ -171,6 +171,13 @@ See [CHANGELOG.md](CHANGELOG.md). **v1.0.1** fixes first-bit bias in Raw mode fo
 
 ---
 
+### 🤝 Credits
+
+- **Author:** [Chollatis Bitcoiner](https://github.com/chontit)
+- **AI Co-pilot:** Architecture, implementation, and v1.0.1 hardening co-developed with Claude (Anthropic)
+- **Security Audit:** Logic and vulnerability review by Gemini (Google)
+
+---
 ## 🇹🇭 ภาษาไทย
 
 ### 📋 สรุปภาพรวม
