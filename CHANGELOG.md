@@ -2,7 +2,7 @@
 
 ## v1.0.1 — 2026-12-03 · Security & correctness hardening
 
-**SHA-256 `BIP39-Generator.html`:** `9de0c89bbc5b20ab8e25337cb6dde6b522dad87b04f64b520d6dab11a7c8ff92`
+**SHA-256 `BIP39-Generator.html`:** `1771de73db70e07e2fe1d9f091a31a2afda05a932b7645fa273934fa7ba3e2b2`
 
 ### 🇬🇧 English
 
@@ -17,6 +17,7 @@
 - Content-Security-Policy with a SHA-256 hash of the script, no network access, no `eval`, and inline `onclick` handlers removed. A changed script will not run.
 - `spellcheck`, `autocomplete`, `autocorrect` and `autocapitalize` switched off on the input box, so it is not sent to online spell-check and its contents are not restored from disk.
 - 🧹 Clear-clipboard button; 🗑 Clear also wipes a copied seed; copy is disabled when the page is served from a website.
+- Linux Primary Selection: the results area cannot be highlighted with the mouse, and the selection is cleared right after copying (raised by the Gemini audit).
 - Red DEMO banner when the page is opened over http(s); yellow warning when the browser reports it is online.
 - Self-test extended to 9 official vectors (12/18/24 words), the official wordlist SHA-256, and the Raw-mode tables. **Generation is blocked if any check fails.**
 - Warning for card text that could not be parsed; a note when Hash-mode input is padded to a full byte.
@@ -37,6 +38,7 @@
 - Content-Security-Policy ล็อกด้วย SHA-256 ของสคริปต์ ห้ามเชื่อมต่อเครือข่าย ห้าม `eval` และเลิกใช้ `onclick` ในแท็ก สคริปต์ที่ถูกแก้ไขจะไม่ทำงาน
 - ปิด `spellcheck`, `autocomplete`, `autocorrect`, `autocapitalize` ของช่องป้อนข้อมูล ข้อความจึงไม่ถูกส่งไปตรวจคำออนไลน์และไม่ถูกกู้คืนจากดิสก์
 - ปุ่ม 🧹 ล้างคลิปบอร์ด · ปุ่ม 🗑 ล้างข้อมูลจะล้าง Seed ที่คัดลอกไว้ด้วย · ปิดปุ่มคัดลอกเมื่อเปิดจากเว็บไซต์
+- Primary Selection ของ Linux: ส่วนแสดงผลลากคลุมดำไม่ได้ และยกเลิกการเลือกข้อความทันทีหลังคัดลอก (ข้อเสนอจากการตรวจของ Gemini)
 - แถบแดง DEMO เมื่อเปิดผ่าน http(s) และแถบเหลืองเมื่อเบราว์เซอร์รายงานว่าออนไลน์
 - ขยาย Self-test เป็น Test Vector ทางการ 9 ชุด (12/18/24 คำ) + SHA-256 ของ wordlist ทางการ + ตารางโหมด Raw **ถ้าข้อใดไม่ผ่านจะระงับการสร้าง Seed**
 - เตือนเมื่อมีข้อความไพ่ที่อ่านไม่ออก และแจ้งเมื่อโหมด Hash เติมบิตให้ครบไบต์

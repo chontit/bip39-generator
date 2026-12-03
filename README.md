@@ -69,6 +69,7 @@ On load, the script tests itself. **If any check fails, the tool refuses to gene
 * **No seed from weak input:** Hash mode no longer turns a handful of rolls into a seed that only looks random.
 * **No leaks from the input box:** spell-check, autocomplete and form restore are switched off, so the browser does not send the text to an online spell-checker or save it to disk.
 * **Clipboard:** a **🧹 Clear clipboard** button overwrites the copied seed; **🗑 Clear** also wipes it. Copy is disabled in the online demo.
+* **Linux Primary Selection:** the results area cannot be highlighted with the mouse, and the selection is cleared straight after copying, so the seed does not sit in the middle-click buffer (Tails/Linux).
 * **Environment warning:** a red banner when the page is served from a website, and a yellow one when the browser reports a network connection.
 * **🎲 Random button:** uses rejection sampling, so the computer's random dice and cards have no modulo bias.
 
@@ -83,7 +84,7 @@ On load, the script tests itself. **If any check fails, the tool refuses to gene
 3. **Go Offline:** Transfer the file to a clean, offline USB drive.
 4. **Boot Tails OS:** Boot your offline machine with internet physically disabled.
 5. **Generate:** Open `BIP39-Generator.html` in Tor Browser and confirm the green self-test bar. Enter your physical entropy and generate your Seed Phrase.
-6. **Secure & Wipe:** Write your words on paper/metal. Do not take photos. Clear the clipboard, close the browser and shut down the computer to wipe the RAM.
+6. **Secure & Wipe:** Write your words on paper/metal. Do not take photos. Never highlight the seed with the mouse (Linux keeps it in the middle-click buffer). After pasting into Sparrow/Electrum, press **🧹 Clear clipboard**, close the browser and restart or shut down to wipe the RAM.
 
 ---
 
@@ -111,7 +112,7 @@ Windows: install Gpg4win, open **Kleopatra** → *Import* the key → *Decrypt/V
 **Filename:** `BIP39-Generator.html` (v1.0.1)
 | Algorithm | Hash |
 |---|---|
-| **SHA-256** | `9de0c89bbc5b20ab8e25337cb6dde6b522dad87b04f64b520d6dab11a7c8ff92` |
+| **SHA-256** | `1771de73db70e07e2fe1d9f091a31a2afda05a932b7645fa273934fa7ba3e2b2` |
 
 * **Windows (PowerShell):** `Get-FileHash .\BIP39-Generator.html -Algorithm SHA256`
 * **macOS / Linux / Tails OS:** `sha256sum BIP39-Generator.html`
@@ -180,6 +181,7 @@ See [CHANGELOG.md](CHANGELOG.md). **v1.0.1** fixes first-bit bias in Raw mode fo
 * **ไม่สร้าง Seed จาก input ที่อ่อน:** โหมด Hash จะไม่เปลี่ยนการทอยไม่กี่ครั้งให้กลายเป็น Seed ที่แค่ "ดูสุ่ม" อีกต่อไป
 * **ช่องป้อนข้อมูลไม่รั่ว:** ปิด spell-check, autocomplete และการกู้คืนฟอร์ม เบราว์เซอร์จึงไม่ส่งข้อความไปตรวจคำออนไลน์หรือบันทึกลงดิสก์
 * **คลิปบอร์ด:** ปุ่ม **🧹 ล้างคลิปบอร์ด** เขียนทับ Seed ที่คัดลอกไว้ และปุ่ม **🗑 ล้างข้อมูล** ก็ล้างให้ด้วย ส่วนปุ่มคัดลอกถูกปิดในโหมดสาธิตออนไลน์
+* **Primary Selection ของ Linux:** ส่วนแสดงผลลากเมาส์คลุมดำไม่ได้ และระบบยกเลิกการเลือกข้อความทันทีหลังคัดลอก Seed จึงไม่ค้างในบัฟเฟอร์คลิกกลางของ Tails/Linux
 * **เตือนสภาพแวดล้อม:** แถบแดงเมื่อเปิดจากเว็บไซต์ และแถบเหลืองเมื่อเบราว์เซอร์รายงานว่ามีการเชื่อมต่อเครือข่าย
 * **ปุ่ม 🎲 สุ่ม:** ใช้ rejection sampling ลูกเต๋าและไพ่ที่คอมพิวเตอร์สุ่มจึงไม่มี modulo bias
 
@@ -193,7 +195,7 @@ See [CHANGELOG.md](CHANGELOG.md). **v1.0.1** fixes first-bit bias in Raw mode fo
 2. **ตรวจสอบ** ลายเซ็น PGP และ SHA-256 (ดูด้านล่าง)
 3. **ตัดขาดโลกภายนอก:** ก๊อปปี้ไฟล์ใส่แฟลชไดร์ฟ บูตคอมพิวเตอร์ด้วยระบบออฟไลน์ที่ไม่มีการจำข้อมูล เช่น **Tails OS** และดึงสาย LAN/Wi-Fi ออก
 4. **คำนวณ:** เปิดไฟล์ `BIP39-Generator.html` ด้วย Tor Browser ดูให้แถบทดสอบตัวเองเป็นสีเขียว แล้วโยนเหรียญหรือทอยลูกเต๋าของจริง ป้อนข้อมูล และสร้าง Seed Phrase
-5. **จดบันทึกและทำลายหลักฐาน:** จดคำศัพท์ลงบนกระดาษหรือตอกลงแผ่นเหล็ก (ห้ามถ่ายรูป) ล้างคลิปบอร์ด ปิดเบราว์เซอร์ และสั่ง Shut down คอมพิวเตอร์ทันที เพื่อล้างข้อมูลทั้งหมดใน RAM
+5. **จดบันทึกและทำลายหลักฐาน:** จดคำศัพท์ลงบนกระดาษหรือตอกลงแผ่นเหล็ก (ห้ามถ่ายรูป) ห้ามลากเมาส์คลุมดำ Seed (Linux จะเก็บไว้ในบัฟเฟอร์คลิกกลาง) เมื่อวางใน Sparrow/Electrum แล้วให้กด **🧹 ล้างคลิปบอร์ด** ปิดเบราว์เซอร์ และ Restart หรือ Shut down เครื่องทันที เพื่อล้างข้อมูลทั้งหมดใน RAM
 
 ---
 
@@ -221,7 +223,7 @@ Windows: ติดตั้ง Gpg4win เปิด **Kleopatra** → *Import* �
 **ชื่อไฟล์:** `BIP39-Generator.html` (v1.0.1)
 | อัลกอริทึม | รหัส Hash ที่ถูกต้อง |
 |---|---|
-| **SHA-256** | `9de0c89bbc5b20ab8e25337cb6dde6b522dad87b04f64b520d6dab11a7c8ff92` |
+| **SHA-256** | `1771de73db70e07e2fe1d9f091a31a2afda05a932b7645fa273934fa7ba3e2b2` |
 
 * **Windows (เปิด PowerShell):** `Get-FileHash .\BIP39-Generator.html -Algorithm SHA256`
 * **macOS / Linux / Tails OS (เปิด Terminal):** `sha256sum BIP39-Generator.html`
