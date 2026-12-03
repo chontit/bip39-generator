@@ -27,7 +27,7 @@
 | **Transparency** | Shows all 6 calculation steps, so every bit can be checked by hand |
 | **Self-test** | 9 official BIP39 vectors + wordlist SHA-256 on every load; refuses to run if anything fails |
 | **Tamper lock** | Content-Security-Policy pinned to the script's SHA-256: an edited script will not run |
-| **Made for** | Tails OS (Tor Browser) on an air-gapped computer |
+| **Made for** | Tails OS (Tor Browser) or any other air-gapped, offline computer with a modern browser |
 | **Compatible with** | Any BIP39 wallet: Sparrow, Electrum, Coldcard, Trezor, Ledger, … |
 
 Co-developed with Claude AI · Audited by Gemini AI · Built by [@chontit](https://github.com/chontit)
@@ -190,7 +190,7 @@ See [CHANGELOG.md](CHANGELOG.md). **v1.0.1** fixes first-bit bias in Raw mode fo
 | **ความโปร่งใส** | แสดงการคำนวณครบ 6 ขั้น ตรวจด้วยมือได้ทุกบิต |
 | **ทดสอบตัวเอง** | ทุกครั้งที่เปิดไฟล์ ตรวจ Test Vector ทางการ 9 ชุด + SHA-256 ของ wordlist ถ้าไม่ผ่านจะไม่ยอมทำงาน |
 | **ล็อกกันแก้ไฟล์** | CSP ผูกกับ SHA-256 ของสคริปต์ ถ้าสคริปต์ถูกแก้ จะไม่ทำงาน |
-| **ออกแบบมาเพื่อ** | Tails OS (Tor Browser) บนคอมพิวเตอร์ที่ตัดขาดเครือข่าย |
+| **ออกแบบมาเพื่อ** | Tails OS (Tor Browser) หรือคอมพิวเตอร์เครื่องอื่นที่ตัดขาดเครือข่ายและมีเบราว์เซอร์รุ่นใหม่ |
 | **ใช้ร่วมกับ** | กระเป๋ามาตรฐาน BIP39 ทุกตัว: Sparrow, Electrum, Coldcard, Trezor, Ledger ฯลฯ |
 
 พัฒนาร่วมกับ Claude AI · ตรวจสอบความปลอดภัยโดย Gemini AI · สร้างโดย [@chontit](https://github.com/chontit)
