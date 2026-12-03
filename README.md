@@ -76,7 +76,7 @@ Runs automatically on load. **If any check fails, seed generation is blocked.**
 * **No seed from weak input:** Hash mode will not turn a handful of rolls into a seed that only looks random.
 * **No leaks from the input box:** spell-check, autocomplete and form restore are off.
 * **Clipboard:** **🧹 Clear clipboard** overwrites a copied seed; **🗑 Clear** also wipes it. Copy is disabled in the online demo.
-* **Linux Primary Selection:** results cannot be highlighted with the mouse, and the selection is cleared right after copying, so the seed does not sit in the middle-click buffer.
+* **Linux Primary Selection:** the final seed phrase cannot be highlighted with the mouse (the other steps can), and the selection is cleared right after copying, so the seed does not sit in the middle-click buffer.
 * **Environment warning:** red banner when served from a website; yellow when the browser reports a network connection.
 * **🎲 Random button:** uses the system CSPRNG with rejection sampling (no modulo bias). For real funds, prefer physical dice/coins.
 
@@ -113,7 +113,7 @@ Runs automatically on load. **If any check fails, seed generation is blocked.**
 
 **E. Use the seed and wipe**
 1. If you import into a wallet on the same Tails session (Electrum is built in; Sparrow must be installed separately), use **📋 Copy**, paste, then press **🧹 Clear clipboard** straight away.
-2. **Never** highlight the seed with the mouse (Linux keeps it in the middle-click buffer). **Never** take a photo or screenshot.
+2. **Never** highlight seed words with the mouse, including the word column in step 5 (Linux keeps it in the middle-click buffer). **Never** take a photo or screenshot.
 3. Press **🗑 Clear**, close Tor Browser, then **shut down** Tails. Tails wipes the memory on shutdown.
 
 > 💡 Practice the whole flow once with the 🎲 button and throw that seed away. Then do it for real with physical randomness.
@@ -144,7 +144,7 @@ Windows: install Gpg4win, open **Kleopatra** → *Import* the key → *Decrypt/V
 **Filename:** `BIP39-Generator.html` (v1.0.1)
 | Algorithm | Hash |
 |---|---|
-| **SHA-256** | `1771de73db70e07e2fe1d9f091a31a2afda05a932b7645fa273934fa7ba3e2b2` |
+| **SHA-256** | `c9977b9bd43d968e6672a1eb61bb1a3c6e2cab3bdd1cf90d6b8cd16d0b67b9e5` |
 
 * **Windows (PowerShell):** `Get-FileHash .\BIP39-Generator.html -Algorithm SHA256`
 * **macOS / Linux / Tails OS:** `sha256sum BIP39-Generator.html`
@@ -239,7 +239,7 @@ See [CHANGELOG.md](CHANGELOG.md). **v1.0.1** fixes first-bit bias in Raw mode fo
 * **ไม่สร้าง Seed จาก input ที่อ่อน:** โหมด Hash จะไม่เปลี่ยนการทอยไม่กี่ครั้งให้กลายเป็น Seed ที่แค่ "ดูสุ่ม"
 * **ช่องป้อนข้อมูลไม่รั่ว:** ปิด spell-check, autocomplete และการกู้คืนฟอร์ม
 * **คลิปบอร์ด:** ปุ่ม **🧹 ล้างคลิปบอร์ด** เขียนทับ Seed ที่คัดลอกไว้ ปุ่ม **🗑 ล้างข้อมูล** ก็ล้างให้ด้วย และปุ่มคัดลอกถูกปิดในเดโมออนไลน์
-* **Primary Selection ของ Linux:** ส่วนแสดงผลลากคลุมดำไม่ได้ และยกเลิกการเลือกข้อความทันทีหลังคัดลอก Seed จึงไม่ค้างในบัฟเฟอร์คลิกกลาง
+* **Primary Selection ของ Linux:** Seed Phrase สุดท้ายลากคลุมดำไม่ได้ (ส่วนอื่นลากได้ตามปกติ) และยกเลิกการเลือกข้อความทันทีหลังคัดลอก Seed จึงไม่ค้างในบัฟเฟอร์คลิกกลาง
 * **เตือนสภาพแวดล้อม:** แถบแดงเมื่อเปิดจากเว็บไซต์ แถบเหลืองเมื่อเบราว์เซอร์รายงานว่าออนไลน์
 * **ปุ่ม 🎲 สุ่ม:** ใช้ CSPRNG ของระบบร่วมกับ rejection sampling (ไม่มี modulo bias) แต่สำหรับเงินจริง แนะนำให้ใช้ลูกเต๋า/เหรียญจริง
 
@@ -276,7 +276,7 @@ See [CHANGELOG.md](CHANGELOG.md). **v1.0.1** fixes first-bit bias in Raw mode fo
 
 **E. นำไปใช้และล้างหลักฐาน**
 1. ถ้าจะนำเข้ากระเป๋าใน Tails รอบเดียวกัน (Electrum มีมาให้ ส่วน Sparrow ต้องติดตั้งเพิ่ม) ให้กด **📋 คัดลอก** → วาง → กด **🧹 ล้างคลิปบอร์ด** ทันที
-2. **ห้าม** ลากเมาส์คลุมดำ Seed (Linux จะเก็บไว้ในบัฟเฟอร์คลิกกลาง) **ห้าม** ถ่ายรูปหรือแคปหน้าจอ
+2. **ห้าม** ลากเมาส์คลุมดำคำของ Seed รวมถึงคอลัมน์คำในขั้นที่ 5 (Linux จะเก็บไว้ในบัฟเฟอร์คลิกกลาง) **ห้าม** ถ่ายรูปหรือแคปหน้าจอ
 3. กด **🗑 ล้างข้อมูล** ปิด Tor Browser แล้ว **Shut down** Tails ซึ่งจะล้าง RAM ตอนปิดเครื่อง
 
 > 💡 ซ้อมทั้งขั้นตอนก่อน 1 รอบด้วยปุ่ม 🎲 แล้วทิ้ง Seed นั้นไป จากนั้นค่อยทำจริงด้วยความสุ่มจากวัตถุจริง
@@ -307,7 +307,7 @@ Windows: ติดตั้ง Gpg4win เปิด **Kleopatra** → *Import* �
 **ชื่อไฟล์:** `BIP39-Generator.html` (v1.0.1)
 | อัลกอริทึม | รหัส Hash ที่ถูกต้อง |
 |---|---|
-| **SHA-256** | `1771de73db70e07e2fe1d9f091a31a2afda05a932b7645fa273934fa7ba3e2b2` |
+| **SHA-256** | `c9977b9bd43d968e6672a1eb61bb1a3c6e2cab3bdd1cf90d6b8cd16d0b67b9e5` |
 
 * **Windows (เปิด PowerShell):** `Get-FileHash .\BIP39-Generator.html -Algorithm SHA256`
 * **macOS / Linux / Tails OS (เปิด Terminal):** `sha256sum BIP39-Generator.html`
