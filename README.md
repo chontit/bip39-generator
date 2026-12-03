@@ -113,7 +113,7 @@ Runs automatically on load. **If any check fails, seed generation is blocked.**
 
 **E. Use the seed and wipe**
 1. If you import into a wallet on the same Tails session (Electrum is built in; Sparrow must be installed separately), use **📋 Copy**, paste, then press **🧹 Clear clipboard** straight away.
-2. **Never** highlight seed words with the mouse, including the word column in step 5 (Linux keeps it in the middle-click buffer). **Never** take a photo or screenshot.
+2. **Avoid** highlighting seed words with the mouse, including the word column in step 5 (Linux keeps it in the middle-click buffer). **Never** take a photo or screenshot.
 3. Press **🗑 Clear**, close Tor Browser, then **shut down** Tails. Tails wipes the memory on shutdown.
 
 > 💡 Practice the whole flow once with the 🎲 button and throw that seed away. Then do it for real with physical randomness.
@@ -276,7 +276,7 @@ See [CHANGELOG.md](CHANGELOG.md). **v1.0.1** fixes first-bit bias in Raw mode fo
 
 **E. นำไปใช้และล้างหลักฐาน**
 1. ถ้าจะนำเข้ากระเป๋าใน Tails รอบเดียวกัน (Electrum มีมาให้ ส่วน Sparrow ต้องติดตั้งเพิ่ม) ให้กด **📋 คัดลอก** → วาง → กด **🧹 ล้างคลิปบอร์ด** ทันที
-2. **ห้าม** ลากเมาส์คลุมดำคำของ Seed รวมถึงคอลัมน์คำในขั้นที่ 5 (Linux จะเก็บไว้ในบัฟเฟอร์คลิกกลาง) **ห้าม** ถ่ายรูปหรือแคปหน้าจอ
+2. **ไม่แนะนำ** ให้ลากเมาส์คลุมดำคำของ Seed รวมถึงคอลัมน์คำในขั้นที่ 5 (Linux จะเก็บไว้ในบัฟเฟอร์คลิกกลาง) **ห้าม** ถ่ายรูปหรือแคปหน้าจอ
 3. กด **🗑 ล้างข้อมูล** ปิด Tor Browser แล้ว **Shut down** Tails ซึ่งจะล้าง RAM ตอนปิดเครื่อง
 
 > 💡 ซ้อมทั้งขั้นตอนก่อน 1 รอบด้วยปุ่ม 🎲 แล้วทิ้ง Seed นั้นไป จากนั้นค่อยทำจริงด้วยความสุ่มจากวัตถุจริง
