@@ -6,10 +6,10 @@
   ตรวจสอบ engine: ทดสอบตัวเองด้วย Test Vector ทางการ 9 ชุด + wordlist hash + ตัวแปลงบิต (แถบ ✓ ด้านบน)
   CSP: อนุญาตให้รันเฉพาะ <script> ที่มี SHA-256 ตรงกับค่าใน meta ด้านล่าง และห้ามเชื่อมต่อเครือข่ายทุกชนิด
        ถ้าแก้ไขโค้ดใน <script> แม้แต่ 1 ตัวอักษร สคริปต์จะไม่ทำงาน (กันการแก้ไฟล์) — ต้องคำนวณ hash ใหม่
-       ค่าที่ถูกต้องดูได้จาก Console ของเบราว์เซอร์ (F12) ซึ่งจะแจ้ง 'sha256-…' ที่ต้องใช้
+       ค่า 'sha256-…' ที่ต้องใช้ ดูได้จาก Console (F12) ของ Chrome/Chromium หรือคำนวณเอง: base64( SHA-256( ข้อความทั้งหมดระหว่าง <script> และ </script> ) )
 ============================================================================ -->
 <html lang="th"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dTTVvbwUwkRepFxRttI7GwAettZ1jGjdLwXgGwLUzjA='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5LrjhAFPiOQdHt3UYj8OIwkvLhgpBtt7tYNi5ZflTPM='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIP39 Entropy → Seed v1.0.1</title>
@@ -268,9 +268,9 @@ function counter(){
     $("cnt").innerHTML=`บิตที่ได้ (Raw): <b>${Math.min(have,need)}/${need}</b> บิต · ป้อนแล้ว ${sym.length} ครั้ง `+
       (left?`<span class="warn">— ขาดอีก ${left} บิต (≈${Math.ceil(left/YIELD[t])} ครั้ง)</span>`:'<span class="g">✓ ครบ</span>')+` · ${words} คำ`;
   }else{                                                        // โหมด Hash: นับเป็น "จำนวนครั้ง"
-    const nd=symNeeded(t,words),have=sym.length;
+    const nd=symNeeded(t,words),have=sym.length,sus=cardSuspect(t,sym),ok=sus?lgPerm(have)>=need:have>=nd; // ไพ่ไม่ซ้ำเลย = ใช้ค่าประเมินแบบไม่คืนไพ่ ให้ตรงกับขั้นที่ 1
     $("cnt").innerHTML=`เอนโทรปีที่ป้อน: <b>${have}/${nd}</b> ครั้ง `+
-      (have>=nd?'<span class="g">✓ ครบ</span>':`<span class="warn">— ขาดอีก ${nd-have}</span>`)+` · เป้าหมาย ${need} บิต (${words} คำ)`;
+      (ok?'<span class="g">✓ ครบ</span>':sus?'<span class="warn">— ไพ่ไม่ซ้ำเลย (น่าจะไม่คืนไพ่) เอนโทรปียังไม่พอ</span>':`<span class="warn">— ขาดอีก ${nd-have}</span>`)+` · เป้าหมาย ${need} บิต (${words} คำ)`;
   }
 }
 /* ---- สุ่ม entropy จาก CSPRNG ของระบบ แบบไม่มี modulo bias (rejection sampling) ---- */

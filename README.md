@@ -22,7 +22,7 @@
 | | |
 |---|---|
 | **What it does** | Turns physical randomness (coins, dice, cards) into a standard **BIP39 seed phrase** (12–24 words) |
-| **Form** | One HTML file, ~56 KB, no libraries, no internet, no external fonts |
+| **Form** | One HTML file, ~57 KB, no libraries, no internet, no external fonts |
 | **Crypto** | Only SHA-256 from the browser's built-in Web Crypto API |
 | **Transparency** | Shows all 6 calculation steps, so every bit can be checked by hand |
 | **Self-test** | 9 official BIP39 vectors + wordlist SHA-256 on every load; refuses to run if anything fails |
@@ -94,7 +94,7 @@ Runs automatically on load. **If any check fails, seed generation is blocked.**
 **B. Boot Tails fully offline**
 1. Unplug the network cable and, if you can, switch Wi-Fi off in the BIOS.
 2. Boot from the Tails USB stick.
-3. On the **Welcome Screen** click **+** (Additional Settings) → **Offline Mode** → **Disable all networking** → **Start Tails**.
+3. On the **Welcome Screen**, open **Additional Settings** (shortcut **Alt+A**), turn on **Offline Mode**, then click **Start Tails**.
 4. Do **not** unlock Persistent Storage for this session. Nothing about your seed should be saved.
 
 **C. Open the tool**
@@ -144,7 +144,7 @@ Windows: install Gpg4win, open **Kleopatra** → *Import* the key → *Decrypt/V
 **Filename:** `BIP39-Generator.html` (v1.0.1)
 | Algorithm | Hash |
 |---|---|
-| **SHA-256** | `c9977b9bd43d968e6672a1eb61bb1a3c6e2cab3bdd1cf90d6b8cd16d0b67b9e5` |
+| **SHA-256** | `fee82d8031220e782244638862d875724a23475308d5ec88f8ccaacb2ecdf17e` |
 
 * **Windows (PowerShell):** `Get-FileHash .\BIP39-Generator.html -Algorithm SHA256`
 * **macOS / Linux / Tails OS:** `sha256sum BIP39-Generator.html`
@@ -185,7 +185,7 @@ See [CHANGELOG.md](CHANGELOG.md). **v1.0.1** fixes first-bit bias in Raw mode fo
 | | |
 |---|---|
 | **ทำอะไร** | แปลงความสุ่มจากวัตถุจริง (เหรียญ ลูกเต๋า ไพ่) เป็น **Seed Phrase มาตรฐาน BIP39** (12–24 คำ) |
-| **รูปแบบ** | ไฟล์ HTML ไฟล์เดียว ขนาดราว 56 KB ไม่มีไลบรารี ไม่ใช้อินเทอร์เน็ต ไม่โหลดฟอนต์ภายนอก |
+| **รูปแบบ** | ไฟล์ HTML ไฟล์เดียว ขนาดราว 57 KB ไม่มีไลบรารี ไม่ใช้อินเทอร์เน็ต ไม่โหลดฟอนต์ภายนอก |
 | **การเข้ารหัส** | ใช้เพียง SHA-256 จาก Web Crypto API ที่มากับเบราว์เซอร์ |
 | **ความโปร่งใส** | แสดงการคำนวณครบ 6 ขั้น ตรวจด้วยมือได้ทุกบิต |
 | **ทดสอบตัวเอง** | ทุกครั้งที่เปิดไฟล์ ตรวจ Test Vector ทางการ 9 ชุด + SHA-256 ของ wordlist ถ้าไม่ผ่านจะไม่ยอมทำงาน |
@@ -257,7 +257,7 @@ See [CHANGELOG.md](CHANGELOG.md). **v1.0.1** fixes first-bit bias in Raw mode fo
 **B. บูต Tails แบบออฟไลน์สมบูรณ์**
 1. ถอดสาย LAN และปิด Wi-Fi ใน BIOS ถ้าทำได้
 2. บูตจากแฟลชไดร์ฟ Tails
-3. ที่ **Welcome Screen** กด **+** (Additional Settings) → **Offline Mode** → **Disable all networking** → **Start Tails**
+3. ที่ **Welcome Screen** เปิด **Additional Settings** (คีย์ลัด **Alt+A**) เปิดใช้ **Offline Mode** แล้วกด **Start Tails**
 4. **ไม่ต้อง** ปลดล็อก Persistent Storage ในรอบนี้ ไม่ควรมีข้อมูลใดเกี่ยวกับ Seed ถูกบันทึก
 
 **C. เปิดเครื่องมือ**
@@ -307,7 +307,7 @@ Windows: ติดตั้ง Gpg4win เปิด **Kleopatra** → *Import* �
 **ชื่อไฟล์:** `BIP39-Generator.html` (v1.0.1)
 | อัลกอริทึม | รหัส Hash ที่ถูกต้อง |
 |---|---|
-| **SHA-256** | `c9977b9bd43d968e6672a1eb61bb1a3c6e2cab3bdd1cf90d6b8cd16d0b67b9e5` |
+| **SHA-256** | `fee82d8031220e782244638862d875724a23475308d5ec88f8ccaacb2ecdf17e` |
 
 * **Windows (เปิด PowerShell):** `Get-FileHash .\BIP39-Generator.html -Algorithm SHA256`
 * **macOS / Linux / Tails OS (เปิด Terminal):** `sha256sum BIP39-Generator.html`
